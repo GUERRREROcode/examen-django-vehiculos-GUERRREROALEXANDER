@@ -1,0 +1,22 @@
+{% extends 'vehiclesapp/base.html' %}
+{% block content %}
+<div class="card shadow w-50 mx-auto">
+  <div class="card-body">
+
+    <h3 class="mb-4 text-center">
+      {% if vehiculo %}Editar Vehículo{% else %}Crear Vehículo{% endif %}
+    </h3>
+
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+
+      <div class="d-flex justify-content-between mt-3">
+        <a href="{% url 'vehiclesapp:list' %}" class="btn btn-secondary">Cancelar</a>
+        <button type="submit" class="btn btn-primary">Guardar</button>
+      </div>
+    </form>
+
+  </div>
+</div>
+{% endblock %}
